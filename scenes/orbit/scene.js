@@ -1,6 +1,6 @@
-// Orbit, motion sketch: plain circles stand in for the artwork so that the
-// movement can be tuned first. Behind them a scalloped seal turns and changes
-// colour, and a specimen label changes with each set.
+// Orbit: three sets of specimens take turns on one hidden circle. Behind them a
+// scalloped seal turns and changes colour, and a specimen label changes with
+// each set. Plain circles stand in for the artwork that is not drawn yet.
 //
 // The one rule: what is on screen depends only on scene time. render(t) never
 // remembers the previous frame, so any moment can be drawn in any order.
@@ -26,20 +26,25 @@ const TILT = 0.6;
 // 0 points right, positive is lower on screen. Objects travel upwards
 // (anticlockwise), so they set off top first to avoid running into each other.
 const SLOTS = [
-  { name: 'near', angle: -29, size: 130, blur: 5, delay: 0, layer: 3 },
+  { name: 'near', angle: -29, size: 130, blur: 3, delay: 0, layer: 3 },
   { name: 'main', angle: 0, size: 240, blur: 0, delay: 90, layer: 2 },
-  { name: 'side', angle: 27, size: 130, blur: 0, delay: 180, layer: 1 },
+  { name: 'side', angle: 30, size: 130, blur: 0, delay: 180, layer: 1 },
 ];
 
-// colors: one per slot, in the same order as SLOTS. seal: the colour behind
-// them, a paler tint so that the objects stand out against it.
+// art or colors: one per slot, in the same order as SLOTS. art names a symbol
+// in art.svg and the size of its box; colors draws placeholder circles. seal is
+// the colour behind them, a paler tint so that the objects stand out.
 const SETS = [
   {
     name: 'Spring',
     plate: 'Plate I',
     specimens: 'tulip, fern & bee',
     seal: '#A9BDCA',
-    colors: ['#E3A62F', '#D8472B', '#1F3D2F'],
+    art: [
+      { id: 'bee', size: 180 },
+      { id: 'tulip', size: 290 },
+      { id: 'fern', size: 190 },
+    ],
   },
   {
     name: 'Summer',
@@ -255,20 +260,29 @@ const titles = SETS.map((set) => {
 
 const objects = SETS.flatMap((set, setIndex) =>
   SLOTS.map((slot, slotIndex) => {
+    const art = set.art?.[slotIndex];
+    const size = art ? art.size : slot.size;
     const element = document.createElement('div');
     element.className = 'object';
     element.dataset.set = set.name;
     element.dataset.slot = slot.name;
+    if (art) {
+      element.innerHTML =
+        `<svg viewBox="0 0 400 400"><use href="art.svg#${art.id}" ` +
+        'width="400" height="400" /></svg>';
+    } else {
+      element.classList.add('placeholder');
+      element.style.background = set.colors[slotIndex];
+    }
     Object.assign(element.style, {
-      width: `${slot.size}px`,
-      height: `${slot.size}px`,
-      background: set.colors[slotIndex],
+      width: `${size}px`,
+      height: `${size}px`,
       zIndex: slot.layer,
       // The blur never changes, so the browser can reuse it while moving.
       filter: slot.blur ? `blur(${slot.blur}px)` : '',
     });
     stage.append(element);
-    return { element, setIndex, slot };
+    return { element, setIndex, slot, size };
   }),
 );
 
@@ -286,14 +300,14 @@ function render(t) {
     });
   });
 
-  for (const { element, setIndex, slot } of objects) {
+  for (const { element, setIndex, slot, size } of objects) {
     const offset = offsetAt(t, setIndex, slot);
     element.style.visibility = offset === null ? 'hidden' : 'visible';
     if (offset === null) continue;
 
     const { x, y } = pointOnOrbit(slot.angle + offset);
     element.style.transform =
-      `translate(${x - slot.size / 2}px, ${y - slot.size / 2}px) ` +
+      `translate(${x - size / 2}px, ${y - size / 2}px) ` +
       `rotate(${offset * TILT}deg)`;
   }
 }

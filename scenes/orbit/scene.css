@@ -102,13 +102,22 @@ main {
   position: absolute;
   top: 0;
   left: 0;
-  border-radius: 50%;
   visibility: hidden;
   will-change: transform;
 }
 
+.object svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.placeholder {
+  border-radius: 50%;
+}
+
 /* A small mark that makes each circle's lean visible while it travels. */
-.object::after {
+.placeholder::after {
   content: '';
   position: absolute;
   top: 8%;
