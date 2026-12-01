@@ -12,7 +12,7 @@ Each scene in this collection is a small, polished piece of interface motion: a 
 
 Everything is plain HTML, CSS and JavaScript, with no frameworks, no build step and no dependencies. Open a scene, read its source, take it apart.
 
-> 🚧 **Status: early work in progress.** The first scene is being built.
+> 🚧 **Status: early work in progress.** The first scene, Orbit, is playable. Its anatomy mode is being built.
 
 ## Why
 
@@ -22,15 +22,15 @@ Collections of single effects already exist: a letter that falls, a button that 
 
 | Scene | Status |
 | --- | --- |
-| Orbit: objects swing in and out along one hidden circle | planned |
+| [Orbit](scenes/orbit/): specimens swing in and out along one hidden circle | scene done, anatomy mode in progress |
 
 ## Run locally
 
 ```bash
-python3 -m http.server 4173
+python3 -m http.server 4173    # on Windows: python -m http.server 4173
 ```
 
-Then open http://localhost:4173.
+Then open http://localhost:4173/scenes/orbit/.
 
 ## Principles
 
