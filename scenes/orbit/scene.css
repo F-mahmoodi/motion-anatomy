@@ -1,0 +1,157 @@
+:root {
+  --paper: #f1e8d5;
+  --ink: #1f3d2f;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #d9cfba;
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+main {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 16px;
+}
+
+/* A 3:4 poster, as large as fits while leaving room for the controls. */
+.frame {
+  position: relative;
+  overflow: hidden;
+  width: min(600px, 100vw - 32px, (100vh - 140px) * 0.75);
+  aspect-ratio: 3 / 4;
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 0 18px 50px rgb(31 61 47 / 0.22);
+}
+
+/* Drawn at a fixed size and scaled by scene.js, so the choreography can use
+   the same numbers on every screen. */
+.stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 600px;
+  height: 800px;
+  transform-origin: 0 0;
+}
+
+.seal {
+  position: absolute;
+  will-change: transform;
+}
+
+.seal circle {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+
+.heading {
+  position: absolute;
+  top: 34px;
+  left: 40px;
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* The specimen label, bottom left. Objects pass in front of it. */
+.title {
+  position: absolute;
+  left: 40px;
+  bottom: 24px;
+}
+
+.line {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.line span {
+  display: block;
+  visibility: hidden;
+}
+
+.line-plate {
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.line-name {
+  font-size: 64px;
+  line-height: 1.2;
+}
+
+.line-specimens {
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.object {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  visibility: hidden;
+  will-change: transform;
+}
+
+/* A small mark that makes each circle's lean visible while it travels. */
+.object::after {
+  content: '';
+  position: absolute;
+  top: 8%;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 22%;
+  border-radius: 2px;
+  background: var(--paper);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+button {
+  min-width: 96px;
+  padding: 8px 20px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--paper);
+}
+
+button:focus-visible {
+  outline: 3px solid #d8472b;
+  outline-offset: 2px;
+}
+
+.readout {
+  min-width: 17ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.hint {
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+}

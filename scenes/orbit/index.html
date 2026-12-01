@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbit · Motion Anatomy</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="scene.css">
+  <script type="module" src="scene.js"></script>
+</head>
+<body>
+  <main>
+    <div class="frame" role="img"
+         aria-label="A botanist's notebook: for spring, summer and autumn, three shapes swing in and out along a hidden circle">
+      <!-- scene.js draws the seal and adds the labels and objects. -->
+      <div class="stage">
+        <svg class="seal"><path /><circle /></svg>
+        <p class="heading">Field Notes</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="play-button" type="button">Play</button>
+      <output class="readout" aria-live="off"></output>
+    </div>
+    <p class="hint">Space: play or pause · 1–4: speed · ← →: step (Shift for bigger steps)</p>
+  </main>
+</body>
+</html>
