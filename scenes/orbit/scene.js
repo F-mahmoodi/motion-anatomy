@@ -1,6 +1,6 @@
 // Orbit: three sets of specimens take turns on one hidden circle. Behind them a
 // scalloped seal turns and changes colour, and a specimen label changes with
-// each set. Plain circles stand in for the artwork that is not drawn yet.
+// each set. A set without art gets plain circles, handy for trying out motion.
 //
 // The one rule: what is on screen depends only on scene time. render(t) never
 // remembers the previous frame, so any moment can be drawn in any order.
@@ -61,9 +61,13 @@ const SETS = [
   {
     name: 'Autumn',
     plate: 'Plate III',
-    specimens: 'acorn, mushroom & maple',
-    seal: '#E69A7E',
-    colors: ['#6C8EA8', '#1F3D2F', '#E3A62F'],
+    specimens: 'mushroom, acorn & maple',
+    seal: '#F4D58D', // soft gold
+    art: [
+      { id: 'maple', size: 190 },
+      { id: 'mushroom', size: 300 },
+      { id: 'acorn', size: 175 },
+    ],
   },
 ];
 
