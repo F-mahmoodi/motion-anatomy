@@ -26,7 +26,7 @@ const TILT = 0.6;
 // 0 points right, positive is lower on screen. Objects travel upwards
 // (anticlockwise), so they set off top first to avoid running into each other.
 const SLOTS = [
-  { name: 'near', angle: -29, size: 130, blur: 3, delay: 0, layer: 3 },
+  { name: 'near', angle: -29, size: 130, blur: 2, delay: 0, layer: 3 },
   { name: 'main', angle: 0, size: 240, blur: 0, delay: 90, layer: 2 },
   { name: 'side', angle: 30, size: 130, blur: 0, delay: 180, layer: 1 },
 ];
@@ -39,19 +39,24 @@ const SETS = [
     name: 'Spring',
     plate: 'Plate I',
     specimens: 'tulip, fern & bee',
-    seal: '#A9BDCA',
+    seal: '#CDE0AA', // sage with a touch of pistachio
+
     art: [
-      { id: 'bee', size: 180 },
-      { id: 'tulip', size: 290 },
+      { id: 'bee', size: 200 },
+      { id: 'tulip', size: 320 },
       { id: 'fern', size: 190 },
     ],
   },
   {
     name: 'Summer',
     plate: 'Plate II',
-    specimens: 'fig, monstera & butterfly',
-    seal: '#EBC46F',
-    colors: ['#1F3D2F', '#D8472B', '#6C8EA8'],
+    specimens: 'sunflower, lemon & butterfly',
+    seal: '#B5DEEC', // clear summer sky, so the yellows stand out
+    art: [
+      { id: 'butterfly', size: 210 },
+      { id: 'sunflower', size: 340 },
+      { id: 'lemon', size: 145 },
+    ],
   },
   {
     name: 'Autumn',
