@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+
+# Personal planning notes (not part of the project)
+PLAN.md
